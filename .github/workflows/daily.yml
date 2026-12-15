@@ -1,7 +1,12 @@
 name: daily-dday
 on:
   schedule:
-    - cron: "1 15 * * *"   # 매일 00:01 KST
+    # GitHub 예약 실행은 늦거나 빠질 수 있어 여러 번 시도 (같은 날이면 변경 없음)
+    - cron: "1 15 * * *"   # 00:01 KST
+    - cron: "23 15 * * *"  # 00:23 KST
+    - cron: "47 15 * * *"  # 00:47 KST
+    - cron: "17 17 * * *"  # 02:17 KST
+    - cron: "37 21 * * *"  # 06:37 KST
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: echo "TZ=Asia/Seoul" >> $GITHUB_ENV
       - run: python3 render.py
       - run: |
           git config user.name "dday-bot"
